@@ -134,8 +134,9 @@
 
     .grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.2rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 0.02rem;
+      row-gap: 1rem;
       margin-top: 1rem;
     }
 
@@ -145,14 +146,19 @@
       overflow: hidden;
       box-shadow: 0 10px 20px -8px rgba(0,0,0,0.15);
       border: 1px solid #e6d8c4;
+      width: 100%;
+      max-width: none;
+      margin: 0;
     }
 
     .card-img {
       width: 100%;
+      aspect-ratio: 3 / 4;
       height: auto;
       display: block;
       background: #ece2d0;
-      object-fit: contain;
+      object-fit: cover;
+      object-position: center;
     }
 
     .card-caption {
@@ -233,7 +239,7 @@
       color: #7c6a3e;
       margin-bottom: 0.8rem;
     }
-    #bouquetCanvas {
+    #dataCanvas {
       border-radius: 24px;
       background: linear-gradient(180deg, #eef2e0 0%, #e2efcd 60%, #c2dc94 100%);
       display: block;
@@ -272,7 +278,7 @@
       border: 2px solid #cbc09c;
       display: block;
       margin: 0 auto;
-      cursor: crosshair;
+      cursor: pointer;
       max-width: 100%;
       background: linear-gradient(180deg, #fdf8e3, #f2efda);
     }
@@ -359,84 +365,92 @@
 <div class="page-wrap">
 
   <div class="side-flowers" aria-hidden="true">
-    <span>🌻</span><span>🌼</span><span>🍃</span><span>🌿</span>
-    <span>🌸</span><span>🌱</span><span>🌾</span><span>🌻</span>
-    <span>🍂</span><span>🌼</span><span>🌸</span><span>🌿</span>
+    <span>🏃</span><span>📈</span><span>📊</span><span>⌚</span>
+    <span>🧠</span><span>⚡</span><span>💾</span><span>🏁</span>
+    <span>📉</span><span>📐</span><span>📋</span><span>🔢</span>
   </div>
 
   <div class="container">
 
     <div class="hero">
-      <h1>🌸 Til min far: Tak for eventyr</h1>
-      <div class="subhead">Til dig, far – tak for alle de skøre, sjove og mindeværdige oplevelser</div>
+      <h1>🏃 Til min far: Tak for eventyr</h1>
+      <div class="subhead">Til dig, far, tak for alle de skøre, sjove og mindeværdige oplevelser</div>
       <div class="dato-blomst">
         <span>Maj 2026</span>
-        <span>Tak for alt fra dinosaurer til komedie shows</span>
+        <span>Tak for alt fra dinosaurer til skøre ansigter</span>
       </div>
     </div>
 
     <div class="heart-message">
-      <div class="poem">"Fra Jurassic Park i Singapore til Lasse Rimmer, Tunø-drillerier og svanebåde i Tivoli"</div>
-      <p style="font-size:1.05rem;">Kære far, her er seks billeder af os. Hvert billede gemmer på sjove minder – dinosaurer, comedy, tysk eventyr, Tunø kaos, svanebåd og vores eget fjollede portræt.</p>
+      <div class="poem">"Fra Jurassic Park i Singapore til Tunø drillerier og svanebåde i Tivoli"</div>
+      <p style="font-size:1.05rem;">Kære far, her er otte billeder af os. Hvert billede gemmer på sjove minder, dinosaurer, tysk eventyr, Tunø kaos, svanebåd, vores fjollede portræt, lange løb, pullups og hule udforskning.</p>
     </div>
 
     <div class="galleri">
-      <h2>📸 6 oplevelser sammen</h2>
+      <h2>📸 8 oplevelser sammen</h2>
     </div>
 
     <div class="grid">
       <div class="card">
-        <img class="card-img" src="dinosaur.png" alt="Far foran en dinosaur i Marina Bay Sands Jurassic Park">
-        <div class="card-caption">🦖 Ham foran en dinosaur i Marina Bay Sands Jurrasic Park</div>
+        <img class="card-img" src="dinosaur.jpg" alt="Far foran en dinosaur i Marina Bay Sands Jurassic Park">
+        <div class="card-caption">🦖 Foran en dinosaur i Marina Bay Sands Jurrasic Park</div>
       </div>
       <div class="card">
-        <img class="card-img" src="lasse.png" alt="Lasse Rimmer comedy show sammen">
-        <div class="card-caption">🎤 Lasse Rimmer comedy show sammen</div>
-      </div>
-      <div class="card">
-        <img class="card-img" src="tyskland.png" alt="Rejse til Tyskland">
+        <img class="card-img" src="tyskland.jpg" alt="Rejse til Tyskland">
         <div class="card-caption">🚙 Rejse til Tyskland</div>
       </div>
       <div class="card">
-        <img class="card-img" src="tuno.png" alt="Rejse til Tunø og lidt aggressivitet">
+        <img class="card-img" src="tuno.jpg" alt="Rejse til Tunø og lidt aggressivitet">
         <div class="card-caption">⛴️ Rejse til Tunø (og lidt aggressivitet, haha)</div>
       </div>
       <div class="card">
-        <img class="card-img" src="svane.png" alt="Svanebåd i Tivoli Friheden">
+        <img class="card-img" src="svane.jpg" alt="Svanebåd i Tivoli Friheden">
         <div class="card-caption">🦢 Svanebåd i Tivoli Friheden i Aarhus</div>
       </div>
       <div class="card">
-        <img class="card-img" src="uhm.png" alt="Øhh, det er et billede af os to">
+        <img class="card-img" src="uhm.jpg" alt="Øhh, det er et billede af os to">
         <div class="card-caption">Øhh, det er et billede af os to hihi</div>
+      </div>
+      <div class="card">
+        <img class="card-img" src="løb.jpg" alt="Et af dine mange lange løb">
+        <div class="card-caption">🏃 Et af dine mange lange løb. Godt løbet!</div>
+      </div>
+      <div class="card">
+        <img class="card-img" src="pullup.jpg" alt="Træning med pullups">
+        <div class="card-caption">💪 Træning! Stærkt!!</div>
+      </div>
+      <div class="card">
+        <img class="card-img" src="hule.jpg" alt="Udforskning af hule">
+        <div class="card-caption">🕳️ Udforskning af hule</div>
       </div>
     </div>
 
     <div class="instructions">
-      <strong>🌼 Lidt interaktivt:</strong> Giv blomster til din far herunder, byg en virtuel buket, og prøv sommerfuglespillet nedenfor. Hver blomst er en tak for jeres eventyr.
+      <strong>📊 Interaktivt:</strong> Log løbepas til far og se et mini data science dashboard med distance, pace og puls. Spil også LØBESPIL nedenfor.
     </div>
 
     <div class="blomster-zone">
-      <div style="font-size:1.3rem;margin-bottom:8px;">🌼 Giv en blomst til Far 🌼</div>
-      <button class="flower-btn" id="flowerButton">
-        <span>🌸</span> Klik for at sende en blomst til far
+      <div style="font-size:1.3rem;margin-bottom:8px;">🏃 Log et løbepas til Far</div>
+      <button class="flower-btn" id="runLogButton">
+        <span>📈</span> Klik for at logge et nyt løb
       </button>
-      <div class="flower-counter" id="flowerCounter">🌻 Blomster givet: 0</div>
-      <div class="blomst-besked" id="blomstBesked">
-        Hver blomst er et lille "tak" for vores fælles rejser. Tryk på knappen.
+      <div class="flower-counter" id="runCounter">🏁 Løb logget: 0</div>
+      <div class="blomst-besked" id="runMessage">
+        Hvert klik simulerer et løbepas og opdaterer dit dashboard. Tryk på knappen.
       </div>
     </div>
 
     <div class="buket-section">
-      <div class="buket-title">💐 Din virtuelle buket til far 💐</div>
-      <canvas id="bouquetCanvas" width="480" height="340"></canvas>
-      <div class="buket-hint">Buketten vokser for hver blomst du giver. Blomster til far fra alle vores ture</div>
+      <div class="buket-title">📉 Løbedata dashboard</div>
+      <canvas id="dataCanvas" width="480" height="340"></canvas>
+      <div class="buket-hint">Visualisering af dine seneste pas: distance (bar), pace (linje) og puls (gennemsnit)</div>
     </div>
 
     <div class="minigame-section">
-      <div class="game-title">🦋 Fang sommerfuglene 🦋</div>
-      <div class="game-desc">Klik på sommerfuglene inden de forsvinder. Jo flere du fanger, desto bedre!</div>
+      <div class="game-title">🏃‍♂️ Løb med far, hop over minder 🏃‍♂️</div>
+      <div class="game-desc">Tryk på spillet (eller mellemrum) for at springe over de forhindringer, der minder om vores oplevelser. Jo længere du løber, desto flere point.</div>
       <canvas id="gameCanvas" width="480" height="300"></canvas>
-      <div id="gameScore">🦋 Point: 0 | Tid: 30s</div>
+      <div id="gameScore">🏆 Point: 0  |  🏁 Længste løb: 0</div>
       <div class="game-controls">
         <button class="game-btn" id="startGameBtn">▶ Start spil</button>
         <button class="game-btn" id="resetGameBtn">↺ Genstart</button>
@@ -451,20 +465,20 @@
   </div>
 
   <div class="side-flowers" aria-hidden="true">
-    <span>🌾</span><span>🌼</span><span>🍀</span><span>🌻</span>
-    <span>🌸</span><span>🌿</span><span>🌺</span><span>🍃</span>
-    <span>🌱</span><span>🌼</span><span>🌾</span><span>🌸</span>
+    <span>🏃</span><span>📊</span><span>📈</span><span>🧠</span>
+    <span>⌚</span><span>📐</span><span>⚡</span><span>🏁</span>
+    <span>💾</span><span>📋</span><span>🔢</span><span>📉</span>
   </div>
 
 </div>
 
 <script>
-/* faldende blade / kronblade */
-const petalEmojis = ['🌸','🌼','🌻','🍃','🌿','🌾','🌱'];
-function spawnPetal() {
+/* små data bursts ved interaktion */
+const burstEmojis = ['🏃','📈','📊','⌚','🧠','⚡','💾'];
+function spawnDataBurst() {
   const p = document.createElement('span');
   p.className = 'petal';
-  p.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+  p.textContent = burstEmojis[Math.floor(Math.random() * burstEmojis.length)];
   p.style.left = Math.random() * 95 + 'vw';
   p.style.top = '-30px';
   const dur = 2.2 + Math.random() * 2.5;
@@ -473,146 +487,163 @@ function spawnPetal() {
   setTimeout(() => p.remove(), dur * 1000 + 200);
 }
 
-/* blomster tæller og beskeder (far tilpasset) */
-let blomsterTæller = 0;
-const flowerBtn = document.getElementById('flowerButton');
-const flowerSpan = document.getElementById('flowerCounter');
-const beskedDiv = document.getElementById('blomstBesked');
+/* løbelog og mini data science dashboard */
+let runCount = 0;
+const runLogBtn = document.getElementById('runLogButton');
+const runCounter = document.getElementById('runCounter');
+const runMessage = document.getElementById('runMessage');
+const runHistory = [];
 
-const blomsterBeskeder = [
-  "🌷 En tulipan til dig, far – ligesom vores tur til Tyskland med masser af naturoplevelser.",
-  "🌻 En solsikke til far, der lyser op ligesom Lasse Rimmer showet, hvor vi grinede hele vejen hjem.",
-  "🌺 En hibiscus til Tunø-turen – vild, uforudsigelig og lidt aggressiv på den sjove måde.",
-  "🌸 Et kirsebærblomst for dinosaur-mødet i Singapore. Det var episk!",
-  "🌼 En marguerit til svanebåden i Tivoli Friheden – afslappet og skøn hygge.",
-  "💐 En buket vilde blomster til vores fjollede billede, der altid får os til at smile.",
-  "🍀 Et kløverblad for heldet at have sådan en eventyrlysten far som dig.",
-  "🌿 En lille grøn spirre – for alle de gange du har sagt 'tag det roligt' på Tunø haha.",
-  "🦕 En dinosaur-bregne (næsten) – den vildeste blomst til den vildeste dinosauroplevelse.",
-  "🎤 En mikrofonlysblomst til comedy-minderne med Lasse Rimmer, far.",
-  "🚗 En tysk vognstjerneblomst til vores roadtrip gennem små landsbyer.",
-  "🤪 En grinerblomst for det der billede 'uhm.png' – pinligt og fantastisk på samme tid."
+const runMessages = [
+  'Stærkt pas. Model siger: stabil progression.',
+  'Pace falder lidt, men pulsen er flot kontrolleret.',
+  'God fart i dag. Sprint signalet er tydeligt.',
+  'Solid endurance profil. Du holder tempoet flot.',
+  'Datapunkt logget. Trenden peger opad.'
 ];
 
-function givBlomst() {
-  blomsterTæller++;
-  flowerSpan.innerHTML = `🌻 Blomster givet: ${blomsterTæller}`;
+function sampleRun() {
+  const distance = +(3 + Math.random() * 9).toFixed(1);
+  const pace = +(4.6 + Math.random() * 2.2).toFixed(2);
+  const heartRate = Math.round(126 + Math.random() * 48);
+  return { distance, pace, heartRate };
+}
 
-  let besked = blomsterBeskeder[Math.floor(Math.random() * blomsterBeskeder.length)];
-  if (blomsterTæller === 1)  besked = "🌼 Første blomst til far! Tak for al den sjov og eventyrlyst 🌼";
-  if (blomsterTæller === 7)  besked = "🎉 Syv blomster – en for hver dag i ugen, far! Tak for altid at være der. 🎉";
-  if (blomsterTæller === 12) besked = "🥳 12 blomster! En hel buket fyldt med minder fra dinosaurer, comedy og svanebåde. 🥳";
-  if (blomsterTæller >= 20 && blomsterTæller % 10 === 0) besked = "💪 Wow! Vild mange blomster. Du er den bedste far, man kan ønske sig. 💪";
+function logRun() {
+  runCount++;
+  const sample = sampleRun();
+  runHistory.push(sample);
+  if (runHistory.length > 12) runHistory.shift();
 
-  beskedDiv.innerHTML = `💛 ${besked} 💛`;
+  runCounter.innerHTML = `🏁 Løb logget: ${runCount}`;
+  const msg = runMessages[Math.floor(Math.random() * runMessages.length)];
+  runMessage.innerHTML = `📊 Pas ${runCount}: ${sample.distance} km | ${sample.pace} min/km | ${sample.heartRate} bpm. ${msg}`;
 
-  const petalCount = Math.min(blomsterTæller + 4, 16);
-  for (let i = 0; i < petalCount; i++) setTimeout(spawnPetal, i * 60);
+  const burstCount = Math.min(runCount + 3, 14);
+  for (let i = 0; i < burstCount; i++) setTimeout(spawnDataBurst, i * 55);
 
   const zone = document.querySelector('.blomster-zone');
   zone.style.transition = 'background 0.2s';
-  zone.style.background = '#f8efde';
+  zone.style.background = '#f1eadb';
   setTimeout(() => { zone.style.background = '#faf3e8'; }, 280);
 
-  drawBouquet();
+  drawRunDashboard();
 }
-flowerBtn.addEventListener('click', givBlomst);
+runLogBtn.addEventListener('click', logRun);
 
-/* Virtuel buket (far venlig) */
-const bCanvas = document.getElementById('bouquetCanvas');
-const bCtx = bCanvas.getContext('2d');
-let bouquetAnimFrame = null;
+const dCanvas = document.getElementById('dataCanvas');
+const dCtx = dCanvas.getContext('2d');
 
-(function scale() {
+(function scaleDashboard() {
   const dpr = window.devicePixelRatio || 1;
-  const w = bCanvas.width, h = bCanvas.height;
-  bCanvas.width = w * dpr; bCanvas.height = h * dpr;
-  bCanvas.style.width = w + 'px'; bCanvas.style.height = h + 'px';
-  bCtx.scale(dpr, dpr);
-  bCanvas._w = w; bCanvas._h = h;
+  const w = dCanvas.width, h = dCanvas.height;
+  dCanvas.width = w * dpr; dCanvas.height = h * dpr;
+  dCanvas.style.width = w + 'px'; dCanvas.style.height = h + 'px';
+  dCtx.scale(dpr, dpr);
+  dCanvas._w = w; dCanvas._h = h;
 })();
 
-const bouquetList = ['🌻','🌼','🌸','🌺','🌿','🍃','🌾','🌼','🌸','🌻','🌱','🍀'];
+function drawRunDashboard() {
+  const W = dCanvas._w;
+  const H = dCanvas._h;
+  dCtx.clearRect(0, 0, W, H);
 
-function drawBouquet() {
-  if (bouquetAnimFrame) cancelAnimationFrame(bouquetAnimFrame);
-  const W = bCanvas._w, H = bCanvas._h;
-  bCtx.clearRect(0, 0, W, H);
-  const count = Math.min(blomsterTæller, bouquetList.length);
+  dCtx.fillStyle = '#eef2e0';
+  dCtx.fillRect(0, 0, W, H);
 
-  if (count === 0) {
-    bCtx.font = '0.9rem Segoe UI, sans-serif';
-    bCtx.fillStyle = '#9b8a5c';
-    bCtx.textAlign = 'center';
-    bCtx.textBaseline = 'middle';
-    bCtx.fillText('Giv blomster for at bygge buketten til far', W/2, H/2);
+  if (runHistory.length === 0) {
+    dCtx.font = '16px Segoe UI, sans-serif';
+    dCtx.fillStyle = '#6f6348';
+    dCtx.textAlign = 'center';
+    dCtx.fillText('Log et løbepas for at starte visualiseringen', W / 2, H / 2);
     return;
   }
 
-  const cx = W / 2;
-  const stemBase = H - 18;
-  const spread = Math.min(count * 22, 210);
+  const left = 48;
+  const top = 36;
+  const chartW = W - 72;
+  const chartH = H - 126;
+  const bottom = top + chartH;
 
-  bCtx.lineWidth = 4;
-  for (let i = 0; i < count; i++) {
-    const frac = count === 1 ? 0.5 : i / (count - 1);
-    const x = cx + (frac - 0.5) * spread;
-    const yTop = H * 0.20 + Math.pow(Math.abs(frac - 0.5) * 2, 1.4) * 65;
-
-    const grad = bCtx.createLinearGradient(x, stemBase, x, yTop);
-    grad.addColorStop(0, '#6f8c4a');
-    grad.addColorStop(1, '#aac97e');
-    bCtx.strokeStyle = grad;
-    bCtx.beginPath();
-    bCtx.moveTo(cx, stemBase - 8);
-    bCtx.quadraticCurveTo(cx + (x - cx) * 0.5, H * 0.6, x, yTop + 18);
-    bCtx.stroke();
-
-    if (i % 2 === 0 && count > 2) {
-      bCtx.save();
-      bCtx.translate(cx + (x - cx) * 0.5, H * 0.62);
-      bCtx.rotate(i % 4 === 0 ? 0.4 : -0.4);
-      bCtx.fillStyle = '#86a85a';
-      bCtx.beginPath();
-      bCtx.ellipse(0, 0, 10, 4, 0, 0, Math.PI * 2);
-      bCtx.fill();
-      bCtx.restore();
-    }
-
-    const fontSize = Math.max(22, 36 - count * 1.3);
-    bCtx.font = `${fontSize}px "Segoe UI Emoji", "Apple Color Emoji", serif`;
-    bCtx.textAlign = 'center';
-    bCtx.textBaseline = 'middle';
-    bCtx.fillText(bouquetList[i], x, yTop);
+  dCtx.strokeStyle = '#c8bea8';
+  dCtx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) {
+    const y = top + (chartH / 4) * i;
+    dCtx.beginPath();
+    dCtx.moveTo(left, y);
+    dCtx.lineTo(left + chartW, y);
+    dCtx.stroke();
   }
 
-  if (count >= 3) {
-    bCtx.font = '28px "Segoe UI Emoji"';
-    bCtx.textAlign = 'center';
-    bCtx.fillText('🎀', cx, stemBase - 4);
-  }
+  dCtx.strokeStyle = '#8b7a56';
+  dCtx.lineWidth = 2;
+  dCtx.beginPath();
+  dCtx.moveTo(left, top);
+  dCtx.lineTo(left, bottom);
+  dCtx.lineTo(left + chartW, bottom);
+  dCtx.stroke();
 
-  if (count >= bouquetList.length) {
-    const t = Date.now() / 600;
-    for (let s = 0; s < 8; s++) {
-      const sx = cx + Math.cos(t + s * Math.PI / 4) * 105;
-      const sy = H * 0.12 + Math.sin(t * 1.2 + s) * 30;
-      bCtx.font = '18px serif';
-      bCtx.fillText('✨', sx, sy);
-    }
-    bouquetAnimFrame = requestAnimationFrame(drawBouquet);
-  }
+  const maxDist = Math.max(...runHistory.map(r => r.distance), 8);
+  const maxPace = Math.max(...runHistory.map(r => r.pace), 7.2);
+  const minPace = Math.min(...runHistory.map(r => r.pace), 4.2);
+  const step = runHistory.length > 1 ? chartW / (runHistory.length - 1) : 0;
+
+  dCtx.fillStyle = 'rgba(86, 108, 58, 0.55)';
+  runHistory.forEach((r, i) => {
+    const x = left + i * (chartW / Math.max(runHistory.length, 1)) + 8;
+    const barW = Math.max(14, chartW / Math.max(runHistory.length, 1) - 10);
+    const barH = (r.distance / maxDist) * (chartH * 0.65);
+    dCtx.fillRect(x, bottom - barH, barW, barH);
+  });
+
+  dCtx.strokeStyle = '#2d5f8b';
+  dCtx.fillStyle = '#2d5f8b';
+  dCtx.lineWidth = 2.5;
+  dCtx.beginPath();
+  runHistory.forEach((r, i) => {
+    const x = left + i * step;
+    const ratio = (r.pace - minPace) / Math.max(maxPace - minPace, 0.1);
+    const y = bottom - ratio * (chartH * 0.95);
+    if (i === 0) dCtx.moveTo(x, y);
+    else dCtx.lineTo(x, y);
+  });
+  dCtx.stroke();
+
+  runHistory.forEach((r, i) => {
+    const x = left + i * step;
+    const ratio = (r.pace - minPace) / Math.max(maxPace - minPace, 0.1);
+    const y = bottom - ratio * (chartH * 0.95);
+    dCtx.beginPath();
+    dCtx.arc(x, y, 3, 0, Math.PI * 2);
+    dCtx.fill();
+  });
+
+  const totalKm = runHistory.reduce((s, r) => s + r.distance, 0);
+  const avgPace = runHistory.reduce((s, r) => s + r.pace, 0) / runHistory.length;
+  const avgHr = runHistory.reduce((s, r) => s + r.heartRate, 0) / runHistory.length;
+
+  dCtx.font = 'bold 14px Segoe UI, sans-serif';
+  dCtx.fillStyle = '#645331';
+  dCtx.textAlign = 'left';
+  dCtx.fillText(`Samlet distance: ${totalKm.toFixed(1)} km`, left, H - 66);
+  dCtx.fillText(`Gns. pace: ${avgPace.toFixed(2)} min/km`, left, H - 44);
+  dCtx.fillText(`Gns. puls: ${Math.round(avgHr)} bpm`, left, H - 22);
+
+  dCtx.fillStyle = '#566c3a';
+  dCtx.fillText('Distance (bar)', W - 170, H - 44);
+  dCtx.fillStyle = '#2d5f8b';
+  dCtx.fillText('Pace (linje)', W - 170, H - 22);
 }
-drawBouquet();
+drawRunDashboard();
 
-/* Sommerfugle spil */
+/* ---- ENDLESS RUNNER GAME (løbespil) ---- */
 const gCanvas = document.getElementById('gameCanvas');
 const gCtx = gCanvas.getContext('2d');
-const scoreEl = document.getElementById('gameScore');
-const startBtn = document.getElementById('startGameBtn');
-const resetBtn = document.getElementById('resetGameBtn');
+const scoreSpan = document.getElementById('gameScore');
+const startBtnGame = document.getElementById('startGameBtn');
+const resetBtnGame = document.getElementById('resetGameBtn');
 
-(function scaleG() {
+(function scaleGame() {
   const dpr = window.devicePixelRatio || 1;
   const w = gCanvas.width, h = gCanvas.height;
   gCanvas.width = w * dpr; gCanvas.height = h * dpr;
@@ -621,156 +652,257 @@ const resetBtn = document.getElementById('resetGameBtn');
   gCanvas._w = w; gCanvas._h = h;
 })();
 
-let gameRunning = false, gameScore = 0, gameTime = 30;
-let butterflies = [], gameLoop = null, timerLoop = null;
-const bfEmojis = ['🦋','🌸','🌼','🌻','🍃','💚','🌾','🦋'];
+// Game state
+let running = false;
+let score = 0;
+let highScore = 0;
+let frameRequest;
+let gameSpeed = 4;
+let frameCounter = 0;
+let obstacleInterval = 70; // frames between spawns
+let gravity = 0.8;
+let jumpPower = -10;
 
-function newBF() {
-  const W = gCanvas._w, H = gCanvas._h;
+const GROUND_Y = gCanvas._h - 35;
+const PLAYER_WIDTH = 22;
+const PLAYER_HEIGHT = 22;
+let player = {
+  x: 60,
+  y: GROUND_Y - PLAYER_HEIGHT,
+  vy: 0,
+  width: PLAYER_WIDTH,
+  height: PLAYER_HEIGHT,
+  grounded: true
+};
+
+let obstacles = [];
+
+// Obstacle types with theme
+const obstacleThemes = [
+  { emoji: "🦕", name: "Dino" },
+  { emoji: "🎤", name: "Comedy mic" },
+  { emoji: "🚗", name: "Bil" },
+  { emoji: "⛴️", name: "Tunø færge" },
+  { emoji: "🦢", name: "Svanebåd" },
+  { emoji: "🤪", name: "Fjollet hindring" }
+];
+
+function getRandomObstacle() {
+  const theme = obstacleThemes[Math.floor(Math.random() * obstacleThemes.length)];
   return {
-    x: Math.random() * (W - 60) + 30,
-    y: Math.random() * (H - 60) + 30,
-    vx: (Math.random() - 0.5) * 1.6,
-    vy: (Math.random() - 0.5) * 1.6,
-    emoji: bfEmojis[Math.floor(Math.random() * bfEmojis.length)],
-    size: 26 + Math.random() * 18,
-    life: 3800 + Math.random() * 3000,
-    born: performance.now(),
-    alpha: 1,
-    wobble: Math.random() * Math.PI * 2,
-    wobbleSpeed: 0.03 + Math.random() * 0.05,
+    x: gCanvas._w,
+    y: GROUND_Y - 22,
+    width: 24,
+    height: 24,
+    emoji: theme.emoji,
+    passed: false
   };
 }
 
-function spawnBF() {
-  if (!gameRunning) return;
-  butterflies.push(newBF());
-  setTimeout(spawnBF, 550 + Math.random() * 900);
+function resetGameState() {
+  obstacles = [];
+  player.y = GROUND_Y - PLAYER_HEIGHT;
+  player.vy = 0;
+  player.grounded = true;
+  score = 0;
+  gameSpeed = 4;
+  frameCounter = 0;
+  if (running === false) updateScoreDisplay();
 }
 
-function drawGame() {
-  if (!gameRunning) return;
-  const W = gCanvas._w, H = gCanvas._h;
-  gCtx.clearRect(0, 0, W, H);
-  const now = performance.now();
+function updateScoreDisplay() {
+  scoreSpan.innerHTML = `🏆 Point: ${Math.floor(score)}  |  🏁 Længste løb: ${highScore}`;
+}
 
-  for (let i = butterflies.length - 1; i >= 0; i--) {
-    const b = butterflies[i];
-    const age = now - b.born;
-    if (age > b.life - 550) b.alpha = Math.max(0, (b.life - age) / 550);
-    if (b.alpha <= 0) { butterflies.splice(i, 1); continue; }
-
-    b.wobble += b.wobbleSpeed;
-    b.x += b.vx + Math.sin(b.wobble) * 0.5;
-    b.y += b.vy + Math.cos(b.wobble * 0.7) * 0.5;
-    if (b.x < 12 || b.x > W - 12) b.vx *= -1;
-    if (b.y < 12 || b.y > H - 12) b.vy *= -1;
-    b.x = Math.max(12, Math.min(W - 12, b.x));
-    b.y = Math.max(12, Math.min(H - 12, b.y));
-
-    gCtx.save();
-    gCtx.globalAlpha = b.alpha;
-    gCtx.font = `${b.size}px "Segoe UI Emoji"`;
-    gCtx.textAlign = 'center';
-    gCtx.textBaseline = 'middle';
-    const bob = 1 + Math.sin(b.wobble * 2) * 0.07;
-    gCtx.translate(b.x, b.y);
-    gCtx.scale(bob, bob);
-    gCtx.fillText(b.emoji, 0, 0);
-    gCtx.restore();
+function handleJump() {
+  if (!running) return;
+  if (player.grounded) {
+    player.vy = jumpPower;
+    player.grounded = false;
+    // lille databurst når man hopper for sjov
+    spawnDataBurst();
   }
-
-  gCtx.font = 'bold 14px Segoe UI, sans-serif';
-  gCtx.fillStyle = 'rgba(90, 70, 40, 0.7)';
-  gCtx.textAlign = 'left';
-  gCtx.fillText(`💚 ${gameScore} point`, 10, 18);
-  gameLoop = requestAnimationFrame(drawGame);
 }
 
-function updateScore() {
-  scoreEl.textContent = `🦋 Point: ${gameScore} | Tid: ${gameTime}s`;
-}
-
-function startGame() {
-  if (gameRunning) return;
-  gameRunning = true; gameScore = 0; gameTime = 30; butterflies = [];
-  updateScore();
-  startBtn.disabled = true;
-  spawnBF(); spawnBF();
-  gameLoop = requestAnimationFrame(drawGame);
-  timerLoop = setInterval(() => {
-    gameTime--;
-    updateScore();
-    if (gameTime <= 0) endGame();
-  }, 1000);
-}
-
-function endGame() {
-  gameRunning = false;
-  clearInterval(timerLoop);
-  cancelAnimationFrame(gameLoop);
-  startBtn.disabled = false;
-
-  const W = gCanvas._w, H = gCanvas._h;
-  gCtx.clearRect(0, 0, W, H);
-  gCtx.fillStyle = 'rgba(253, 248, 226, 0.97)';
+function drawRunner() {
+  if (!gCtx) return;
+  gCtx.clearRect(0, 0, gCanvas._w, gCanvas._h);
+  
+  // ground line
   gCtx.beginPath();
-  gCtx.roundRect(W/2 - 175, H/2 - 85, 350, 170, 24);
-  gCtx.fill();
-
-  gCtx.textAlign = 'center';
-  gCtx.fillStyle = '#7f6a3a';
-  gCtx.font = 'bold 20px Segoe UI, sans-serif';
-  gCtx.fillText('✨ Spillet er slut! ✨', W/2, H/2 - 38);
-
-  let msg = gameScore >= 20 ? `Fantastisk, ${gameScore} point! Far ville være imponeret over din sommerfuglejagt! 🌟`
-          : gameScore >= 10 ? `Flot klaret: ${gameScore} sommerfugle fanget! 🦋`
-          : `${gameScore} point – prøv igen og gør far stolt! 💚`;
-
-  gCtx.font = '16px Segoe UI, sans-serif';
-  gCtx.fillStyle = '#9b8758';
-  gCtx.fillText(msg, W/2, H/2 + 5);
-  gCtx.font = '13px Segoe UI';
-  gCtx.fillStyle = '#b8a26e';
-  gCtx.fillText('Tryk "Genstart" for at spille igen', W/2, H/2 + 45);
-  scoreEl.textContent = `🦋 Slutscore: ${gameScore} point`;
+  gCtx.moveTo(0, GROUND_Y);
+  gCtx.lineTo(gCanvas._w, GROUND_Y);
+  gCtx.strokeStyle = '#a78e6a';
+  gCtx.lineWidth = 2;
+  gCtx.stroke();
+  gCtx.fillStyle = '#dccfae';
+  gCtx.fillRect(0, GROUND_Y, gCanvas._w, 5);
+  
+  // player (lille løber, far og barn figurer)
+  gCtx.save();
+  gCtx.shadowBlur = 0;
+  gCtx.font = `28px "Segoe UI Emoji"`;
+  gCtx.fillStyle = "#4a6741";
+  gCtx.fillText("🏃‍♂️", player.x, player.y + 20);
+  gCtx.fillStyle = "#bc9a6c";
+  gCtx.fillText("🧔", player.x + 6, player.y + 12); // lille skæg / far hint
+  
+  // obstacles
+  for (let obs of obstacles) {
+    gCtx.font = `28px "Segoe UI Emoji"`;
+    gCtx.fillText(obs.emoji, obs.x, obs.y + 20);
+    // lille skygge
+    gCtx.fillStyle = "rgba(0,0,0,0.1)";
+    gCtx.fillRect(obs.x+3, obs.y+24, 20, 5);
+  }
+  
+  // score on canvas
+  gCtx.font = "bold 14px 'Segoe UI'";
+  gCtx.fillStyle = "#6a5a3a";
+  gCtx.fillText(`Score: ${Math.floor(score)}`, 12, 28);
+  gCtx.restore();
 }
 
-function resetGame() {
-  gameRunning = false;
-  clearInterval(timerLoop);
-  cancelAnimationFrame(gameLoop);
-  butterflies = []; gameScore = 0; gameTime = 30;
-  startBtn.disabled = false;
-  updateScore();
-  const W = gCanvas._w, H = gCanvas._h;
-  gCtx.clearRect(0, 0, W, H);
+function updateGame() {
+  if (!running) return;
+  
+  // update player physics
+  player.vy += gravity;
+  player.y += player.vy;
+  if (player.y >= GROUND_Y - PLAYER_HEIGHT) {
+    player.y = GROUND_Y - PLAYER_HEIGHT;
+    player.vy = 0;
+    player.grounded = true;
+  }
+  if (player.y < 0) {
+    player.y = 0;
+    if (player.vy < 0) player.vy = 0;
+  }
+  
+  // obstacle generation
+  frameCounter++;
+  if (frameCounter >= obstacleInterval && running) {
+    obstacleInterval = Math.max(45, 75 - Math.floor(score / 180));
+    obstacles.push(getRandomObstacle());
+    frameCounter = 0;
+  }
+  
+  // move obstacles + collision + score increment
+  for (let i = 0; i < obstacles.length; i++) {
+    obstacles[i].x -= gameSpeed;
+    if (!obstacles[i].passed && obstacles[i].x + obstacles[i].width < player.x) {
+      obstacles[i].passed = true;
+      score += 10;
+      updateScoreDisplay();
+      // lille databurst ved point
+      spawnDataBurst();
+    }
+    // collision detection
+    if (obstacles[i].x < player.x + PLAYER_WIDTH - 5 &&
+        obstacles[i].x + obstacles[i].width > player.x + 8 &&
+        obstacles[i].y + 18 > player.y + 4 &&
+        obstacles[i].y + 8 < player.y + PLAYER_HEIGHT) {
+      endRunnerGame();
+      return;
+    }
+  }
+  obstacles = obstacles.filter(obs => obs.x + obs.width > 0);
+  
+  // increase difficulty & score over time
+  gameSpeed = 4 + Math.floor(score / 500);
+  score += 0.3;
+  if (Math.floor(score) > highScore) {
+    highScore = Math.floor(score);
+    updateScoreDisplay();
+  }
+  updateScoreDisplay();
+  
+  drawRunner();
+  frameRequest = requestAnimationFrame(updateGame);
+}
+
+function endRunnerGame() {
+  running = false;
+  cancelAnimationFrame(frameRequest);
+  startBtnGame.disabled = false;
+  // show game over message on canvas
+  gCtx.clearRect(0, 0, gCanvas._w, gCanvas._h);
+  gCtx.fillStyle = 'rgba(253, 248, 226, 0.96)';
+  gCtx.fillRect(0, 0, gCanvas._w, gCanvas._h);
+  gCtx.textAlign = 'center';
+  gCtx.font = 'bold 20px Segoe UI, sans-serif';
+  gCtx.fillStyle = '#7f6a3a';
+  gCtx.fillText('🏁 Løbet er slut! 🏁', gCanvas._w/2, gCanvas._h/2 - 30);
+  gCtx.font = '16px Segoe UI';
+  gCtx.fillStyle = '#9b8758';
+  gCtx.fillText(`Du fik ${Math.floor(score)} point. Tryk START for at løbe igen.`, gCanvas._w/2, gCanvas._h/2 + 15);
+  if (Math.floor(score) === highScore && highScore > 0) {
+    gCtx.font = 'bold 14px Segoe UI';
+    gCtx.fillStyle = '#bf9a5a';
+    gCtx.fillText('🏆 Ny rekord! Fantastisk, far ville være stolt! 🏆', gCanvas._w/2, gCanvas._h/2 + 55);
+  }
+  gCtx.textAlign = 'left';
+}
+
+function startRunner() {
+  if (running) return;
+  resetGameState();
+  running = true;
+  startBtnGame.disabled = true;
+  updateScoreDisplay();
+  // clear obstacles and start loop
+  obstacles = [];
+  frameCounter = 0;
+  gameSpeed = 4;
+  player.y = GROUND_Y - PLAYER_HEIGHT;
+  player.vy = 0;
+  player.grounded = true;
+  drawRunner();
+  frameRequest = requestAnimationFrame(updateGame);
+}
+
+function resetRunner() {
+  if (running) {
+    running = false;
+    cancelAnimationFrame(frameRequest);
+  }
+  resetGameState();
+  startBtnGame.disabled = false;
+  obstacles = [];
+  player.y = GROUND_Y - PLAYER_HEIGHT;
+  player.vy = 0;
+  player.grounded = true;
+  drawRunner();
+  gCtx.clearRect(0, 0, gCanvas._w, gCanvas._h);
+  gCtx.fillStyle = '#fdf8e3';
+  gCtx.fillRect(0, 0, gCanvas._w, gCanvas._h);
   gCtx.textAlign = 'center';
   gCtx.font = '15px Segoe UI, sans-serif';
   gCtx.fillStyle = '#8f7b4b';
-  gCtx.fillText('Tryk "Start spil" for at fange sommerfugle til far! 🦋', W/2, H/2);
+  gCtx.fillText('Tryk "Start spil" for at løbe og hoppe over forhindringer!', gCanvas._w/2, gCanvas._h/2);
+  gCtx.font = '13px Segoe UI';
+  gCtx.fillText('Hop med mellemrum eller ved at trykke på spillet.', gCanvas._w/2, gCanvas._h/2 + 35);
+  gCtx.textAlign = 'left';
+  updateScoreDisplay();
 }
 
-gCanvas.addEventListener('click', e => {
-  if (!gameRunning) return;
-  const rect = gCanvas.getBoundingClientRect();
-  const mx = (e.clientX - rect.left) * (gCanvas._w / rect.width);
-  const my = (e.clientY - rect.top)  * (gCanvas._h / rect.height);
-  for (let i = butterflies.length - 1; i >= 0; i--) {
-    const b = butterflies[i];
-    if (Math.hypot(mx - b.x, my - b.y) < b.size * 0.85) {
-      butterflies.splice(i, 1);
-      gameScore++;
-      updateScore();
-      spawnPetal();
-      break;
-    }
+// Event listeners for jump
+gCanvas.addEventListener('click', (e) => {
+  e.preventDefault();
+  if (running) handleJump();
+});
+window.addEventListener('keydown', (e) => {
+  if (e.code === 'Space' && running) {
+    e.preventDefault();
+    handleJump();
   }
 });
 
-startBtn.addEventListener('click', startGame);
-resetBtn.addEventListener('click', resetGame);
-resetGame();
+startBtnGame.addEventListener('click', startRunner);
+resetBtnGame.addEventListener('click', resetRunner);
+
+// initial draw
+resetRunner();
 </script>
 </body>
 </html>
